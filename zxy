@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨弹窗效果（Edge兼容版）</title>
+    <style>
+        body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+        .tip-box {
+            position: absolute;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif; /* 适配Edge默认字体 */
+            font-size: 14px;
+            color: #333;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            max-width: 200px;
+            word-wrap: break-word;
+            z-index: 9999;
+        }
+        .tip-box.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div id="tip-container"></div>
+
+    <script>
+        const warmTips = [
+            "天冷了，多穿衣服", "保持微笑呀", "别熬夜", "我想你了", "今天过得开心嘛",
+            "金榜题名", "期待下一次见面", "多喝热水~", "好好爱自己", "每天都要元气满满"
+        ];
+        const bgColors = [
+            "#F0F8FF", "#E6E6FA", "#FFF0F5", "#FAEBD7", "#FFFFE0",
+            "#F0FFF0", "#E0FFFF", "#98FB98", "#FFB6C1", "#FFDAB9"
+        ];
+
+        function showWarmTip() {
+            const tip = warmTips[Math.floor(Math.random() * warmTips.length)];
+            const color = bgColors[Math.floor(Math.random() * bgColors.length)];
+            const container = document.getElementById('tip-container');
+            
+            const tipBox = document.createElement('div');
+            tipBox.className = 'tip-box';
+            tipBox.textContent = tip;
+            tipBox.style.backgroundColor = color;
+            
+            const x = Math.random() * (window.innerWidth - 240);
+            const y = Math.random() * (window.innerHeight - 100);
+            tipBox.style.left = `${x}px`;
+            tipBox.style.top = `${y}px`;
+            
+            container.appendChild(tipBox);
+            setTimeout(() => tipBox.classList.add('show'), 10);
+            setTimeout(() => {
+                tipBox.classList.remove('show');
+                setTimeout(() => container.removeChild(tipBox), 500);
+            }, 3000);
+        }
+
+        setInterval(showWarmTip, 50); // 弹窗密度可调整（数字越小越密集）
+    </script>
+</body>
+</html>
